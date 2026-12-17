@@ -18,7 +18,13 @@ $(TARGET): $(SRC)
 run: $(TARGET)
 	./$(TARGET) maps/xartis.txt
 
+local: $(TARGET)
+	./$(TARGET) maps/xartis.txt --local --bot
+
+host: $(TARGET)
+	./$(TARGET) maps/xartis.txt --host
+
 clean:
 	rm -f $(TARGET)
 
-.PHONY: all run clean
+.PHONY: all run local host clean
